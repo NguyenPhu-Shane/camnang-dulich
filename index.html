@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cẩm nang du lịch - Mù Cang Chải & Thung Nham</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf5;
+            color: #2c2c2c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Nav */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,245,0.96);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2b5e3b, #c27e3a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: #b87333;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #3e2a1f;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #c27e3a;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(120deg, #e9f0e4, #fef3e2);
+            border-radius: 0 0 40px 40px;
+            padding: 48px 0 64px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2f5d3a;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 16px auto 0;
+            color: #4a3b2c;
+        }
+
+        /* 2 cột địa điểm */
+        .destinations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 48px 0;
+        }
+        .card {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .card-img {
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+        }
+        .mu-img { background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?q=80&w=2070&auto=format'); background-size: cover; }
+        .thung-img { background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1598902041152-3f5e6a9b6c9c?q=80&w=2070&auto=format'); background-size: cover; }
+        .card-content {
+            padding: 28px 24px 32px;
+        }
+        .card h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #e7b18330;
+            color: #b45f2b;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 60px;
+        }
+        .desc {
+            color: #4a4a4a;
+            margin: 16px 0;
+            line-height: 1.5;
+        }
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0;
+            background: #faf6ef;
+            padding: 16px;
+            border-radius: 24px;
+        }
+        .info-item {
+            flex: 1;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .info-item i {
+            width: 28px;
+            color: #c27e3a;
+            font-size: 1.2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #2f5d3a;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2f5d3a;
+            color: #2f5d3a;
+            margin-left: 12px;
+        }
+        .btn-outline:hover {
+            background: #2f5d3a;
+            color: white;
+        }
+        .btn:hover {
+            background: #1e4229;
+            transform: scale(0.97);
+        }
+
+        /* Video + hướng dẫn */
+        .guide-section {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 28px;
+            margin: 40px 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+        .guide-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            border-left: 6px solid #c27e3a;
+            padding-left: 20px;
+        }
+        .video-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .video-card {
+            flex: 1;
+            background: #fef8f0;
+            border-radius: 24px;
+            padding: 16px;
+            transition: 0.2s;
+        }
+        .video-card iframe {
+            width: 100%;
+            border-radius: 20px;
+            aspect-ratio: 16 / 9;
+        }
+        .video-card h4 {
+            margin: 12px 0 6px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: #2e2a24;
+            color: #e9dbc9;
+            padding: 40px 0 24px;
+            margin-top: 60px;
+            border-radius: 32px 32px 0 0;
+            text-align: center;
+        }
+        footer a {
+            color: #f3cd9b;
+            text-decoration: none;
+        }
+        .footer-email {
+            margin: 12px 0;
+            font-size: 0.95rem;
+        }
+        .copyright {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+            .card h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="nav">
+            <div class="logo">
+                <h1>🇻🇳 Tiềm Ấn Việt</h1>
+                <p>Cẩm nang du lịch bản sắc</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#thungnham">Thung Nham</a></li>
+                <li><a href="#mucangchai">Mù Cang Chải</a></li>
+                <li><a href="#camon">Video</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>Vẻ đẹp tiềm ẩn Việt Nam</h2>
+        <p>Khám phá Thung Nham – bức tranh sinh thái và Mù Cang Chải – kỳ quan ruộng bậc thang qua góc nhìn cẩm nang đầy đủ nhất</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="destinations">
+        <!-- Thung Nham -->
+        <div class="card" id="thungnham">
+            <div class="card-img thung-img"></div>
+            <div class="card-content">
+                <h3>🦩 Thung Nham <span class="badge">Ninh Bình</span></h3>
+                <p class="desc">Khu sinh thái Thung Nham nằm trong quần thể Tam Cốc – Bích Động, nổi tiếng với vườn chim tự nhiên, hang động kỳ bí và không gian yên bình. Đến đây, bạn được chèo thuyền khám phá sông ngầm, chiêm ngưỡng hàng nghìn con cò, vạc, le le về tổ.</p>
+                <div class="info-grid">
+                    <div class="info-item"><i class="fas fa-map-marker-alt"></i> Xã Ninh Hải, Hoa Lư, NB</div>
+                    <div class="info-item"><i class="fas fa-ticket-alt"></i> Vé ~150.000đ</div>
+                    <div class="info-item"><i class="fas fa-clock"></i> 7:30 – 17:30</div>
+                </div>
+                <div>
+                    <a href="#" class="btn" onclick="alert('📍 Bản đồ Thung Nham: https://maps.app.goo.gl/...')"><i class="fas fa-directions"></i> Chỉ đường</a>
+                    <a href="#" class="btn btn-outline" onclick="alert('📞 Hotline Thung Nham: 0229 3868 688')"><i class="fas fa-phone-alt"></i> Liên hệ</a>
+                </div>
+            </div>
+        </div>
+        <!-- Mù Cang Chải -->
+        <div class="card" id="mucangchai">
+            <div class="card-img mu-img"></div>
+            <div class="card-content">
+                <h3>🌾 Mù Cang Chải <span class="badge">Yên Bái</span></h3>
+                <p class="desc">Huyện vùng cao với những thửa ruộng bậc thang được công nhận Di tích Quốc gia. Mùa lúa chín (tháng 9-10) nhuộm vàng cả núi rừng. Nơi đây còn là văn hóa đặc sắc của người Mông, những món ẩm thực vùng cao và cung đường đèo Khau Phạ ngoạn mục.</p>
+                <div class="info-grid">
+                    <div class="info-item"><i class="fas fa-map-marker-alt"></i> Huyện Mù Cang Chải, YB</div>
+                    <div class="info-item"><i class="fas fa-mountain"></i> Đèo Khau Phạ – top tứ đại đỉnh đèo</div>
+                    <div class="info-item"><i class="fas fa-calendar-alt"></i> Đẹp nhất: tháng 5 (nước đổ) & tháng 9-10 (lúa chín)</div>
+                </div>
+                <div>
+                    <a href="#" class="btn" onclick="alert('🚌 Hướng dẫn di chuyển: Hà Nội – Nghĩa Lộ – Mù Cang Chải ~ 300km')"><i class="fas fa-route"></i> Lịch trình gợi ý</a>
+                    <a href="#" class="btn btn-outline" onclick="alert('🏡 Homestay nổi bật: Mâm Xôi, Ruộng Bậc Thang, nhiều homestay view ruộng lúa')"><i class="fas fa-hotel"></i> Chỗ nghỉ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hướng dẫn chi tiết + video (giống phong cách từ ảnh) -->
+    <div class="guide-section" id="camon">
+        <div class="guide-title"><i class="fas fa-video"></i> Hướng dẫn du lịch & Trải nghiệm thực tế</div>
+        <div class="video-grid">
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/hNQyB8Z_O2I?si=1VfG5WQYmsMqBwDJ" title="YouTube video Thung Nham" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <h4>📹 Toàn cảnh Thung Nham – Ninh Bình 2025</h4>
+                <p>Khám phá vườn chim, hang Bụt, bơi thuyền say sưa giữa núi rừng.</p>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/UKzVE7p5M0c?si=wL5M-L6zS7oSFF1v" title="YouTube video Mù Cang Chải" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <h4>🌾 MÙ CANG CHẢI – Mùa vàng trên đỉnh Tây Bắc</h4>
+                <p>Cận cảnh ruộng bậc thang, đèo Khau Phạ và văn hóa người Mông.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phần thông tin thêm: mẹo ẩm thực / phương tiện -->
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; margin: 32px 0;">
+        <div style="flex:1; background: #fff9ef; padding: 24px; border-radius: 28px;">
+            <i class="fas fa-utensils" style="font-size: 2rem; color: #c27e3a;"></i>
+            <h3 style="margin: 12px 0 8px;">🍜 Đặc sản nên thử</h3>
+            <p><strong>Thung Nham:</strong> Cơm cháy Ninh Bình, dê núi, ốc núi, rượu Kim Sơn.<br>
+            <strong>Mù Cang Chải:</strong> Thắng cố, xôi ngũ sắc, rượu táo mèo, thịt gà đen.</p>
+        </div>
+        <div style="flex:1; background: #f7efe3; padding: 24px; border-radius: 28px;">
+            <i class="fas fa-bus" style="font-size: 2rem; color: #c27e3a;"></i>
+            <h3 style="margin: 12px 0 8px;">🚍 Di chuyển thuận tiện</h3>
+            <p><strong>Ninh Bình:</strong> Xe khách Hà Nội – Ninh Bình (2h), di chuyển bằng xe máy/ taxi đến Thung Nham.<br>
+            <strong>Mù Cang Chải:</strong> Xe giường nằm từ Hà Nội – Nghĩa Lộ, tiếp đó xe ôm/xe máy lên trung tâm huyện.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-camera-retro"></i> Bản quyền thuộc về nhóm thực hiện dự án <strong>Việt Nam - Vẻ đẹp tiềm ẩn</strong></p>
+        <div class="footer-email">
+            📧 Email: tlieman_vietnam@gmail.com
+        </div>
+        <div class="copyright">
+            © 2026 Cẩm nang du lịch Mù Cang Chải & Thung Nham - Thông tin được cập nhật thường xuyên
+        </div>
+    </div>
+</footer>
+</body>
+</html>
